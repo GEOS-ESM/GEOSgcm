@@ -11,7 +11,7 @@ env:
 cmake:
   local: ./@cmake
   remote: ../ESMA_cmake.git
-  tag: v4.54.0
+  tag: v4.55.0
   develop: develop
 
 ecbuild:
@@ -22,14 +22,14 @@ ecbuild:
 NCEP_Shared:
   local: ./src/Shared/@NCEP_Shared
   remote: ../NCEP_Shared.git
-  tag: v1.5.0
+  tag: v1.5.1
   sparse: ./config/NCEP_Shared.sparse
   develop: main
 
 GMAO_Shared:
   local: ./src/Shared/@GMAO_Shared
   remote: ../GMAO_Shared.git
-  tag: v3.0.4
+  tag: v3.0.5
   sparse: ./config/GMAO_Shared.sparse
   develop: main
 
@@ -52,7 +52,7 @@ GMAO_perllib:
 MAPL:
   local: ./src/Shared/@MAPL
   remote: ../MAPL.git
-  tag: v2.74.0
+  tag: v2.74.1
   develop: release/v2
 
 GEOSgcm_GridComp:
@@ -192,7 +192,7 @@ stochastic_physics:
 mom6:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSogcm_GridComp/@GEOS_OceanGridComp/MOM6_GEOSPlug/@mom6
   remote: ../MOM6.git
-  tag: geos/v3.10
+  tag: geos/v3.10.1
   develop: geos/main
   recurse_submodules: true
 
