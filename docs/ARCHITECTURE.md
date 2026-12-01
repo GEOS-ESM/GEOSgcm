@@ -405,3 +405,26 @@ scripts; an experiment directory is generated from them.
    therefore generates a stub. `ENABLE_H2O` is `.FALSE.` in `GEOS_ChemGridComp.rc`.
 4. `README.md` has an empty heading "Create Build Directory".
 5. `mit` and `ecbuild` in `components.yaml` have no `develop:` key.
+6. LLVM Flang 23.1.6 can join tab-indented fixed-form `USE` and `MODULE`
+   keywords to their names in `-E` output. CMake's Ninja scanner then misses
+   the module edges (for example, `NCEP_bufr/arallocf.F` and `moda_usrint.F`
+   in `NCEP_Shared` v1.5.0). This is separate from the line-wrap issue tracked
+   in [CMake #28138](https://gitlab.kitware.com/cmake/cmake/-/work_items/28138).
+7. With LLVM Flang 23.1.6 and CMake 4.5.1/Ninja, Flang's standalone
+   preprocessor can insert `#line` between OpenMP `!$` continuation lines
+   in `MOM_domains_init` (`@mom6/src/framework/MOM_domains.F90`). Flang
+   then rejects its own preprocessed output. `-Xflang -fno-reformat`
+   avoids this compiler error even though CMake 4.5 fixed the separate
+   dependency-scanner issue in #28138.
+8. Do not apply `-Xflang -fno-reformat` globally for item 7: LLVM Flang
+   23.1.6 can move tab-indented fixed-form statements into the label field
+   (`GMAO_mpeu/m_mpif.F` and `m_random.F` in `GMAO_Shared`). Without the
+   flag the objects compile, but `m_mpif.F` still needs its `MODULE`
+   statement indented with spaces for Ninja to discover `m_mpif.mod`.
+   The same applies to `GMAO_mpeu/mpi0/m_mpi0.F`: otherwise CMake records
+   the consumers' `m_mpi0.mod` requirement but no producer.
+9. LLVM Flang 23.1.6 rejects a trailing `!$OMP parallel do default(shared)`
+   on the `do j=jsv,jev` line in `find_eta_3d`
+   (`@mom6/src/core/MOM_interface_heights.F90`, MOM6 `geos/v3.10`). Neither
+   `-fno-reformat` nor `-P` helps; removing the trailing text allows the
+   object to compile. The standalone `!$OMP do` already precedes the loop.
