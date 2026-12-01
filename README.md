@@ -41,7 +41,7 @@
 | [MAPL](https://github.com/GEOS-ESM/MAPL)                                       | [v2.74.1](https://github.com/GEOS-ESM/MAPL/releases/tag/v2.74.1)                                      |
 | [MATRIX](https://github.com/GEOS-ESM/MATRIX)                                   | [v1.0.0](https://github.com/GEOS-ESM/MATRIX/releases/tag/v1.0.0)                                      |
 | [MITgcm](https://github.com/GEOS-ESM/MITgcm)                                   | [checkpoint68o](https://github.com/GEOS-ESM/MITgcm/releases/tag/checkpoint68o)                        |
-| [MOM6](https://github.com/GEOS-ESM/MOM6)                                       | [geos/v3.10](https://github.com/GEOS-ESM/MOM6/tree/geos/v3.10)                                        |
+| [MOM6](https://github.com/GEOS-ESM/MOM6)                                       | [geos/v3.10.1](https://github.com/GEOS-ESM/MOM6/tree/geos/v3.10.1)                                    |
 | [NCEP_Shared](https://github.com/GEOS-ESM/NCEP_Shared)                         | [v1.5.1](https://github.com/GEOS-ESM/NCEP_Shared/releases/tag/v1.5.1)                                 |
 | [QuickChem](https://github.com/GEOS-ESM/QuickChem)                             | [v1.0.0](https://github.com/GEOS-ESM/QuickChem/releases/tag/v1.0.0)                                   |
 | [RRG](https://github.com/GEOS-ESM/RRG)                                         | [v1.1.0](https://github.com/GEOS-ESM/RRG/releases/tag/v1.1.0)                                         |
