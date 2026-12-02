@@ -1,9 +1,9 @@
 # GEOSgcm: guide for agents
 
-**Describes:** the MAPL3 line, branch `release/MAPL-v3`; verified against `GEOSgcm` @ `bda856a` (2026-11-13).
+**Describes:** the MAPL3 line, branch `release/MAPL-v3`; verified against `GEOSgcm` @ `533b40a` (2026-11-16).
 **Placement:** the fixture root. Other fixtures (GEOSadas, GEOSldas) place the nested repositories differently. Paths below are relative to this repository.
 
-`GEOSgcm` is the fixture of the GEOS atmosphere-ocean model. It holds `components.yaml`, the top `CMakeLists.txt`, `src/**/CMakeLists.txt` glue, `config/*.sparse`, CMake presets and CI files, and almost no model code. The model code is in 44 nested repositories that `mepo clone` places in `@`-prefixed directories (`components.yaml`).
+`GEOSgcm` is the fixture of the GEOS atmosphere-ocean model. It holds `components.yaml`, the top `CMakeLists.txt`, `src/**/CMakeLists.txt` glue, `config/*.sparse`, CMake presets and CI files, and almost no model code. The model code is in 46 nested repositories that `mepo clone` places in `@`-prefixed directories (`components.yaml`).
 
 > **Build status on this line:** the model is not built. `src/CMakeLists.txt` adds `Shared` and `Components`, while `Applications` and `FoundationModels` are commented out ("not yet ported to MAPL3"). So there is no `GEOSgcm.x`, and ported components run only in their repositories' standalone regression cases. `src/Shared/CMakeLists.txt` builds `GMAO_Shared` (restricted to `GMAO_mpeu`, `GMAO_hermes` and `GEOS_Shared` with `HERMES_LIGHT`) and MAPL (unless an external MAPL is found); `NCEP_Shared` is not built. Which components are built is recorded in each component repository's `AGENTS.md`, not here.
 
@@ -32,7 +32,7 @@ Each of these repositories has its own `AGENTS.md`, which exists after `mepo clo
 
 ## Known traps
 
-- **Branches, not tags, on this line.** `components.yaml` has 26 `branch:` entries (most on `release/MAPL-v3`, `MAPL` on `develop`, `cmake` on `release/v4`) and 18 `tag:` entries. A branch-tracked repository follows its branch. *Inferred:* changing a tag-pinned repository's version means tagging it and then editing `components.yaml`.
+- **Branches, not tags, on this line.** `components.yaml` has 27 `branch:` entries (most on `release/MAPL-v3`, `MAPL` on `develop`, `cmake` on `release/v4`, `LISF` on `feature/GEOS-LIS-cpl`) and 19 `tag:` entries. A branch-tracked repository follows its branch. *Inferred:* changing a tag-pinned repository's version means tagging it and then editing `components.yaml`.
 - **A missing directory is not a build error.** CMake skips an absent nested directory and replaces an absent `SUBCOMPONENTS` entry with a generated stub (`@cmake/esma_support/esma_add_library.cmake`). A sparse or partial checkout therefore builds without a warning.
 - **The sparse file decides the Agcm build.** `config/GEOSgcm_GridComp.sparse` leaves out the Held-Suarez files, so `GEOSagcm_GridComp/CMakeLists.txt` takes its `else` branch. A checkout without that sparse file builds Held-Suarez instead.
 - **`@cmake` has two maintained lines.** The fixture tracks `release/v4` (`components.yaml`), while ESMA_cmake's `develop` is v5. A fix needed by both lines needs a pull request on each.
