@@ -16,12 +16,12 @@ parameters:
 
 # Anchors to prevent forgetting to update a version
 os_version: &os_version ubuntu24
-baselibs_version: &baselibs_version v8.34.0
+baselibs_version: &baselibs_version v9.14.0
 bcs_version: &bcs_version v12.0.0
 tag_build_arg_name: &tag_build_arg_name gcmversion
 
 orbs:
-  ci: geos-esm/circleci-tools@5
+  ci: geos-esm/circleci-tools@6
 
 workflows:
   build-test:
@@ -36,6 +36,9 @@ workflows:
           baselibs_version: *baselibs_version
           repo: GEOSgcm
           persist_workspace: true # Needs to be true to run fv3/gcm experiment, costs extra
+          # Special handling for this branch
+          checkout_if_exists: false
+          mepodevelop: false
 
       # Run AMIP GCM (1 hour, no ExtData)
       - ci/run_gcm:
@@ -51,18 +54,13 @@ workflows:
           baselibs_version: *baselibs_version
           bcs_version: *bcs_version
 
-      # Run Coupled GCM (1 hour, no ExtData)
-      # NOTE: Both gfortran and ifx seem to have
-      # issues with the Debug build of MOM6. For
-      # now, we only test on ifort
       - ci/run_gcm:
           name: run-coupled-GCM-on-<< matrix.compiler >>
           context:
             - docker-hub-creds
           matrix:
             parameters:
-              #compiler: [ifort, ifx]
-              compiler: [ifort]
+              compiler: [ifx]
           requires:
             - build-GEOSgcm-on-<< matrix.compiler >>
           repo: GEOSgcm
