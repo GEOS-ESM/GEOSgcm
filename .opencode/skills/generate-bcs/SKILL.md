@@ -115,7 +115,7 @@ case needs what.
 
 Run `make_topo.py` interactively, or see `references/add-new-sg-preset.md` if
 you need a stretch factor/resolution that isn't already one of its choices
-(`C12`..`C5760`, `SG001`, `SG002`, `SG003`). If the resolution has never had
+(`C12`..`C5760`, `SG001`, `SG002`). If the resolution has never had
 topography generated before (not in the archived tree, and nobody generated
 it privately either), `make_topo.py`'s `smoothmap` dict needs a new entry
 first (one line; see `references/add-new-sg-preset.md`) — there's no formula
@@ -223,7 +223,7 @@ interaction needed).
 ```yaml
 bcs_version: NL4            # NL3|NL4|NL5|v11|v12|v13|v14|ICA|GM4|F25
 grid_type: Stretched_CS      # Cubed-Sphere | Stretched_CS | Lat-Lon | EASEv1 | EASEv2
-SG: SG001                    # required only for Stretched_CS (SG001|SG002|SG003|...)
+SG: SG001                    # required only for Stretched_CS (SG001|SG002|... -- see references/add-new-sg-preset.md to add a new one)
 resolution: c2160            # atm resolution code: cNNNN (cube/stretched), b/c/d/e (Lat-Lon), M01/M03/M09/M25/M36 (EASE)
 ocean: CS                     # O1|O2|O3|T2|T3|T4|T1MOM6|T3MOM6|T4MOM6|T5MOM6|T8MOM6|CS
 skipland: false               # true to skip mkCatchParam.x (only valid when land params are unchanged, non-tripolar ocean)

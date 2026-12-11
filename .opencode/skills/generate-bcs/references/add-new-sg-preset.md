@@ -15,6 +15,11 @@ Worked example below: adding `SG003` (stretch factor 4.0, same target lon/lat as
 `SG001`: lon -98.35, lat 39.5), resolution `c4230`. Substitute your own
 values; the four files and edit shapes stay the same.
 
+**Note:** this example is illustrative, not something currently live in the
+tree -- `SG003`/`c4230` were added and then removed again after being used
+only to validate this pattern end-to-end. Search for `"choices": ["SG001",
+"SG002"]` (not `"SG003"`) to find the right spots to edit.
+
 All four files live under
 `GEOSgcm_GridComp/GEOSagcm_GridComp/GEOSphysics_GridComp/GEOSsurface_GridComp/Utils/Raster/`.
 After editing, rebuild+reinstall
