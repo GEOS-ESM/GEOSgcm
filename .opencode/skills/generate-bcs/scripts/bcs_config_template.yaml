@@ -1,0 +1,60 @@
+# bcs_config_template.yaml
+#
+# Template for ./make_bcs.py -c <this file>
+# Copy this, fill in the values for your target BCS set, then run:
+#   cd install/bin && source g5_modules.sh && ./make_bcs.py -c my_config.yaml
+
+# Land BCS version. One of: NL3, NL4, NL5, v11, v12, v13, v14, ICA, GM4, F25
+# See make_bcs_shared.py's _VERSION_MATRIX for which TOPO_VERSION/MOM6_BATHY_VERSION
+# each one maps to.
+bcs_version: NL4
+
+# Cubed-Sphere | Stretched_CS | Lat-Lon | EASEv1 | EASEv2
+grid_type: Stretched_CS
+
+# Required only when grid_type is Stretched_CS. One of the presets defined
+# in make_bcs_questionary.py / make_bcs_cube.py / make_topo.py
+# (SG001 = stretch factor 2.5, SG002 = 3.0, ...). See
+# references/add-new-sg-preset.md to add a new one.
+SG: SG001
+
+# Atmosphere resolution code.
+#   Cubed-Sphere / Stretched_CS : cNNNN  (e.g. c180, c360, c2160, c4230)
+#   Lat-Lon                     : b | c | d | e
+#   EASEv1 / EASEv2             : M01 | M03 | M09 | M25 | M36
+resolution: c2160
+
+# Ocean resolution code.
+#   O1 | O2 | O3                         (Reynolds / Reynolds / OSTIA, data ocean)
+#   T2 | T3 | T4                         (MOM5 tripolar)
+#   T1MOM6 | T3MOM6 | T4MOM6 | T5MOM6 | T8MOM6   (MOM6 tripolar)
+#   CS                                   (Cubed-Sphere Ocean, matches atm grid)
+ocean: CS
+
+# Skip land parameter generation (mkCatchParam.x). Only valid when the land
+# parameters for this atm resolution/bcs_version already exist elsewhere and
+# you're only adding a different (non-tripolar) ocean resolution.
+skipland: false
+
+# Output directory for the generated BCS tree. Use your own scratch space,
+# not bcs_shared directly (see SKILL.md "Promoting to shared storage").
+out_path: /discover/nobackup/CHANGE_ME/BCS_TEST/CHANGE_ME/
+
+# Optional overrides. Leave null/omit to use the default shared production
+# paths for everything (mask, soil, veg, route, ocean bathymetry, CO2, ...).
+inputdir: null
+bcs_dir: null
+
+# Set this (NOT inputdir) when the TOPO for this grid isn't archived in
+# bcs_shared yet -- e.g. you just generated it yourself with make_topo.py
+# into a private directory. Point it at the directory that CONTAINS
+# <topo_version>/CF<IM>x6C[-<SGNAME>]/ (i.e. the equivalent of the real
+# .../make_bcs_inputs/atmosphere/TOPO). Independent of inputdir: no Fortran
+# executable in this pipeline ever reads atmosphere/TOPO, so this is safe to
+# point anywhere while inputdir keeps defaulting to the real shared tree for
+# everything else. See references/known-gotchas.md #3 for why overriding
+# inputdir itself (instead of this field) silently breaks mkCatchParam.x.
+topo_root: null
+
+# Optional, defaults to 16 if omitted.
+ncpus: 16
