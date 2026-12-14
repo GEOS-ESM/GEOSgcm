@@ -5,13 +5,13 @@ GEOSgcm:
 env:
   local: ./@env
   remote: ../ESMA_env.git
-  tag: v5.26.0
+  tag: v5.30.0
   develop: main
 
 cmake:
   local: ./@cmake
   remote: ../ESMA_cmake.git
-  tag: v4.52.0
+  tag: v4.56.0
   develop: develop
 
 ecbuild:
@@ -22,14 +22,14 @@ ecbuild:
 NCEP_Shared:
   local: ./src/Shared/@NCEP_Shared
   remote: ../NCEP_Shared.git
-  tag: v1.5.0
+  tag: v1.5.1
   sparse: ./config/NCEP_Shared.sparse
   develop: main
 
 GMAO_Shared:
   local: ./src/Shared/@GMAO_Shared
   remote: ../GMAO_Shared.git
-  tag: v3.0.3
+  tag: v3.0.6
   sparse: ./config/GMAO_Shared.sparse
   develop: main
 
@@ -52,13 +52,13 @@ GMAO_perllib:
 MAPL:
   local: ./src/Shared/@MAPL
   remote: ../MAPL.git
-  tag: v2.71.0
+  tag: v2.74.1
   develop: release/v2
 
 GEOSgcm_GridComp:
   local: ./src/Components/@GEOSgcm_GridComp
   remote: ../GEOSgcm_GridComp.git
-  tag: v3.1.0
+  tag: v3.1.1
   sparse: ./config/GEOSgcm_GridComp.sparse
   develop: develop
 
@@ -72,12 +72,13 @@ GigaTraj:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSgigatraj_GridComp/@GigaTraj
   remote: ../gigatraj.git
   tag: geos/v1.0.0
+  sparse: ./config/GigaTraj.sparse
   develop: develop-GSFC
 
 FVdycoreCubed_GridComp:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSagcm_GridComp/GEOSsuperdyn_GridComp/@FVdycoreCubed_GridComp
   remote: ../FVdycoreCubed_GridComp.git
-  tag: v3.1.0
+  tag: v3.1.1
   develop: develop
 
 fvdycore:
@@ -173,7 +174,7 @@ ACHEM:
 GEOS_OceanGridComp:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSogcm_GridComp/@GEOS_OceanGridComp
   remote: ../GEOS_OceanGridComp.git
-  tag: v3.13.0
+  tag: v3.14.0
   develop: develop
 
 mom:
@@ -191,7 +192,7 @@ stochastic_physics:
 mom6:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSogcm_GridComp/@GEOS_OceanGridComp/MOM6_GEOSPlug/@mom6
   remote: ../MOM6.git
-  tag: geos/v3.9
+  tag: geos/v3.10.1
   develop: geos/main
   recurse_submodules: true
 
@@ -199,6 +200,7 @@ mit:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSogcm_GridComp/@GEOS_OceanGridComp/MIT_GEOS5PlugMod/@mit
   remote: ../MITgcm.git
   tag: checkpoint68o
+  sparse: ./config/MITgcm.sparse
 
 cice6:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSogcm_GridComp/GEOSseaice_GridComp/CICE_GEOSPlug/@cice6
@@ -240,6 +242,7 @@ ww3:
   remote: ../WW3.git
   tag: v7.14-geos-r1
   develop: geos/develop
+  sparse: ./config/WW3.sparse
 
 umwm:
   local: ./src/Components/@GEOSgcm_GridComp/GEOSwgcm_GridComp/GEOSumwm_GridComp/@umwm
@@ -250,7 +253,7 @@ umwm:
 GEOSgcm_App:
   local: ./src/Applications/@GEOSgcm_App
   remote: ../GEOSgcm_App.git
-  tag: v3.1.0
+  tag: v3.1.1
   develop: develop
 
 UMD_Etc:
@@ -278,3 +281,11 @@ GenCast_GEOS-FP:
   tag: geos/v0.3.1
   develop: geos/main
 
+LISF:
+  local: ./src/Components/@GEOSgcm_GridComp/GEOSagcm_GridComp/GEOSphysics_GridComp/GEOSsurface_GridComp/LIS_GridComp/@LISF
+  remote: https://github.com/NASA-LIS/LISF.git
+  branch: feature/GEOS-LIS-cpl
+  sparse: ./config/LISF.sparse
+  develop: feature/GEOS-LIS-cpl
+  recurse_submodules: true
+  blobless: true
