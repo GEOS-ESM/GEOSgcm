@@ -256,7 +256,7 @@ umwm:
 GEOSgcm_App:
   local: ./src/Applications/@GEOSgcm_App
   remote: git@github.com:CharlesKrop/GEOSgcm_App.git
-  tag: feature/charleskrop/gcm_run_dsl_requirements
+  tag: develop
   develop: develop
 
 UMD_Etc:
