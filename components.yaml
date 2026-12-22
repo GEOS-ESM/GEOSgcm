@@ -255,7 +255,7 @@ umwm:
 
 GEOSgcm_App:
   local: ./src/Applications/@GEOSgcm_App
-  remote: git@github.com:CharlesKrop/GEOSgcm_App.git
+  remote: ../GEOSgcm_App.git
   tag: develop
   develop: develop
 
