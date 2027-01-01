@@ -22,15 +22,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        compiler: [ifort, gfortran-15, ifx]
+        compiler: [gfortran-15, ifx]
         build-type: [Debug]
-    uses: GEOS-ESM/CI-workflows/.github/workflows/geosgcm_build_tests.yml@project/geosgcm
+    uses: GEOS-ESM/CI-workflows/.github/workflows/geosgcm_build_tests.yml@feature/baselibs-8.36.1
     with:
       compiler: ${{ matrix.compiler }}
       cmake-build-type: ${{ matrix.build-type }}
 
   spack_build:
-    uses: GEOS-ESM/CI-workflows/.github/workflows/spack_gcc_build.yml@project/geosgcm
+    uses: GEOS-ESM/CI-workflows/.github/workflows/spack_gcc_build.yml@feature/baselibs-8.36.1
     secrets:
       BUILDCACHE_USERNAME: ${{ secrets.BUILDCACHE_USERNAME }}
       BUILDCACHE_TOKEN: ${{ secrets.BUILDCACHE_TOKEN }}
