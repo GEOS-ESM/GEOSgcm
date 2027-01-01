@@ -16,12 +16,12 @@ parameters:
 
 # Anchors to prevent forgetting to update a version
 os_version: &os_version ubuntu24
-baselibs_version: &baselibs_version v8.36.1
+baselibs_version: &baselibs_version v8.37.0
 bcs_version: &bcs_version v12.0.0
 tag_build_arg_name: &tag_build_arg_name gcmversion
 
 orbs:
-  ci: geos-esm/circleci-tools@dev:b7e6bdfe954f1f977f681c16d81be0f884c390e0
+  ci: geos-esm/circleci-tools@dev:69b369ce7bf89eda777645146e8927cb49c470b2
 
 workflows:
   build-test:
